@@ -10,7 +10,7 @@ import MediaTab from "@/components/admin/MediaTab";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-export function authHeader() {
+function authHeader() {
   return {
     Authorization: `Bearer ${localStorage.getItem("adminToken") ?? ""}`,
     "Content-Type": "application/json",
@@ -88,6 +88,33 @@ export default function Admin() {
     }
   }, []);
 
+  const handleUpdateStatus = useCallback(async (orderNumber: string, status: string) => {
+    try {
+      await fetch(`${BASE}/api/orders/${orderNumber}/status`, {
+        method: "PATCH",
+        headers: authHeader(),
+        body: JSON.stringify({ status }),
+      });
+      setOrders((prev) =>
+        prev.map((o) => (o.orderNumber === orderNumber ? { ...o, status: status as Order["status"] } : o))
+      );
+    } catch {
+      // network error
+    }
+  }, []);
+
+  const handleDeleteOrder = useCallback(async (orderNumber: string) => {
+    try {
+      await fetch(`${BASE}/api/orders/${orderNumber}`, {
+        method: "DELETE",
+        headers: authHeader(),
+      });
+      setOrders((prev) => prev.filter((o) => o.orderNumber !== orderNumber));
+    } catch {
+      // network error
+    }
+  }, []);
+
   const handleLogout = () => {
     localStorage.removeItem("adminToken");
     setLocation("/admin-login");
@@ -144,7 +171,15 @@ export default function Admin() {
             {activeTab === "dashboard" && (
               <DashboardTab orders={orders} pagesCount={pages.length} productsCount={products.length} />
             )}
-            {activeTab === "orders" && <OrdersTab />}
+            {activeTab === "orders" && (
+              <OrdersTab
+                orders={orders}
+                loading={loading}
+                onRefresh={fetchData}
+                onUpdateStatus={handleUpdateStatus}
+                onDelete={handleDeleteOrder}
+              />
+            )}
             {activeTab === "products" && <ProductsTab />}
             {activeTab === "pages" && <PagesTab />}
             {activeTab === "media" && <MediaTab />}

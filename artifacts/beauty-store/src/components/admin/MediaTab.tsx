@@ -32,7 +32,9 @@ export default function MediaTab({ selectionMode = false, onSelect }: Props) {
     } finally { setLoading(false); }
   }, []);
 
-  if (!loaded) { fetchMedia(); setLoaded(true); }
+  useEffect(() => {
+    if (!loaded) { fetchMedia(); setLoaded(true); }
+  }, [loaded, fetchMedia]);
 
   async function uploadFile(file: File) {
     setUploading(true);
