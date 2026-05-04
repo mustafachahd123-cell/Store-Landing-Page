@@ -1,0 +1,36 @@
+[
+  {
+    "id": "main",
+    "slug": "main",
+    "title": "الصفحة الرئيسية",
+    "active": true,
+    "heroTitle": "أداة SS002 Pro — الحل الذكي للطوارئ",
+    "heroSubtitle": "افتح أي قفل في ثوانٍ",
+    "bundles": [
+      {
+        "id": "single",
+        "name": "قطعة واحدة",
+        "price": 199,
+        "originalPrice": 99,
+        "pieces": 1
+      },
+      {
+        "id": "double",
+        "name": "قطعتان + حقيبة",
+        "price": 299,
+        "originalPrice": 179,
+        "pieces": 2,
+        "badge": "الأكثر مبيعاً",
+        "popular": true
+      }
+    ],
+    "sections": [],
+    "branding": {
+      "primaryColor": "#1a1a1a",
+      "accentColor": "#f97316",
+      "logoText": "طوارئ برو"
+    },
+    "createdAt": "2026-05-04T09:25:45.758Z",
+    "updatedAt": "2026-05-04T12:46:01.672Z"
+  }
+]
