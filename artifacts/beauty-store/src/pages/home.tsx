@@ -71,13 +71,16 @@ const COMPARISON = [
 ];
 
 interface ApiSettings {
-  bundles?: typeof DEFAULT_BUNDLES;
+  bundles?: Array<{ id: string; name: string; price: number; originalPrice?: number; badge?: string; popular?: boolean; pieces?: number; details?: string; desc?: string }>;
   announcement?: string;
+  announcementEnabled?: boolean;
   countdownEnabled?: boolean;
   ctaButtonText?: string;
   uploadedImages?: string[];
   hiddenStaticImages?: number[];
   heroTitle?: string;
+  phone?: string;
+  whatsapp?: string;
 }
 
 export default function Home() {
@@ -98,6 +101,9 @@ export default function Home() {
   const [showLiveBuyer, setShowLiveBuyer] = useState(false);
   const [stockCount] = useState(() => Math.floor(Math.random() * 8) + 3);
   const [announcement, setAnnouncement] = useState("🇶🇦 شحن مجاني لجميع مناطق قطر | الدفع عند الاستلام | +1,200 عميل راضٍ");
+  const [storePhone, setStorePhone] = useState("+97412345678");
+  const [storeWhatsapp, setStoreWhatsapp] = useState("97412345678");
+  const [submitting, setSubmitting] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
   const ALL_STATIC_IMAGES = [productImg1, productImg2, productBoxImg, beforeAfterCarImg, beforeAfterDoorImg];
@@ -110,14 +116,22 @@ export default function Home() {
       .then((s: ApiSettings | null) => {
         if (!s) return;
         if (s.bundles && s.bundles.length > 0) {
-          setActiveBundles(s.bundles);
-          setSelectedBundle(s.bundles.find(b => b.popular) ?? s.bundles[0]);
+          const mapped = s.bundles.map(b => ({
+            ...b,
+            desc: b.desc ?? b.details ?? "",
+            badge: b.badge ?? "",
+            popular: b.popular ?? false,
+          }));
+          setActiveBundles(mapped);
+          setSelectedBundle(mapped.find(b => b.popular) ?? mapped[0]);
         }
         if (s.announcement) setAnnouncement(s.announcement);
         if (typeof s.countdownEnabled === "boolean") setCountdownEnabled(s.countdownEnabled);
         if (s.ctaButtonText) setCtaText(s.ctaButtonText);
         if (s.uploadedImages) setUploadedImages(s.uploadedImages);
         if (s.hiddenStaticImages) setHiddenStaticImages(s.hiddenStaticImages);
+        if (s.phone) setStorePhone(s.phone);
+        if (s.whatsapp) setStoreWhatsapp(s.whatsapp);
       })
       .catch(() => {});
   }, []);
@@ -157,7 +171,21 @@ export default function Home() {
     if (formName.trim().length < 2) { setFormError("الرجاء إدخال الاسم بشكل صحيح"); return; }
     if (formPhone.replace(/\D/g, "").length < 8) { setFormError("الرجاء إدخال رقم جوال صحيح"); return; }
     setFormError("");
-    setLocation("/thank-you", { state: { bundle: selectedBundle, name: formName, phone: formPhone } });
+    setSubmitting(true);
+    fetch(`${BASE}/api/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customerName: formName,
+        customerPhone: formPhone,
+        bundle: { id: selectedBundle.id, name: selectedBundle.name, price: selectedBundle.price },
+      }),
+    })
+      .catch(() => {})
+      .finally(() => {
+        setSubmitting(false);
+        setLocation("/thank-you", { state: { bundle: selectedBundle, name: formName, phone: formPhone } });
+      });
   }
 
   function scrollToForm() {
@@ -206,7 +234,7 @@ export default function Home() {
 
       {/* WhatsApp Float */}
       <a
-        href="https://wa.me/97412345678"
+        href={`https://wa.me/${storeWhatsapp}`}
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-5 left-3 z-50 w-12 h-12 bg-green-500 rounded-full flex items-center justify-center shadow-xl hover:bg-green-600 transition-colors"
@@ -232,8 +260,8 @@ export default function Home() {
       <header className="bg-white border-b border-zinc-100 sticky top-0 z-40 shadow-sm">
         <div className="max-w-xl mx-auto px-4 h-14 flex items-center justify-between">
           <span className="font-black text-xl text-zinc-900 tracking-tight">طوارئ برو</span>
-          <a href="tel:+97412345678" className="text-xs font-bold text-zinc-500 flex items-center gap-1 hover:text-orange-500 transition-colors">
-            <Phone className="w-3.5 h-3.5" /> +974 1234 5678
+          <a href={`tel:${storePhone}`} className="text-xs font-bold text-zinc-500 flex items-center gap-1 hover:text-orange-500 transition-colors">
+            <Phone className="w-3.5 h-3.5" /> {storePhone}
           </a>
         </div>
       </header>

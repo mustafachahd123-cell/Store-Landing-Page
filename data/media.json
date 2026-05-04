@@ -48,5 +48,35 @@
     "originalName": "944d2a22-8980-48a9-998e-948fa04b0380.jpeg",
     "type": "image/jpeg",
     "uploadedAt": "2026-05-04T12:44:44.623Z"
+  },
+  {
+    "id": "e4d36f7e-9d1f-4f91-b757-4186d5adafa9",
+    "createdAt": "2026-05-04T12:46:35.764Z",
+    "filename": "1777898795763-Person_stuck_then_202604031607.jpeg",
+    "url": "/api/uploads/1777898795763-Person_stuck_then_202604031607.jpeg",
+    "size": 603669,
+    "originalName": "Person_stuck_then_202604031607.jpeg",
+    "type": "image/jpeg",
+    "uploadedAt": "2026-05-04T12:46:35.764Z"
+  },
+  {
+    "id": "40ce2c99-86d4-4708-9006-ac6768492dd4",
+    "createdAt": "2026-05-04T12:49:13.726Z",
+    "filename": "1777898953722-download__12_.png",
+    "url": "/api/uploads/1777898953722-download__12_.png",
+    "size": 2306499,
+    "originalName": "download (12).png",
+    "type": "image/png",
+    "uploadedAt": "2026-05-04T12:49:13.726Z"
+  },
+  {
+    "id": "c3484bf8-f119-49dc-a80e-789b1bfe02ef",
+    "createdAt": "2026-05-04T12:49:53.736Z",
+    "filename": "1777898993731-download__12_.png",
+    "url": "/api/uploads/1777898993731-download__12_.png",
+    "size": 2306499,
+    "originalName": "download (12).png",
+    "type": "image/png",
+    "uploadedAt": "2026-05-04T12:49:53.736Z"
   }
 ]

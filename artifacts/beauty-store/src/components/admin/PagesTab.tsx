@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { Layout, Plus, Edit2, Trash2, RefreshCw, Eye, Save, X, Check, ToggleLeft, ToggleRight, Globe } from "lucide-react";
+import { Layout, Plus, Edit2, Trash2, RefreshCw, Eye, Save, X, Check, ToggleLeft, ToggleRight, Globe, Clock, MousePointerClick, Megaphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,6 +19,9 @@ interface LandingPage {
   heroTitle?: string; heroSubtitle?: string;
   bundles: Bundle[];
   branding?: { primaryColor?: string; accentColor?: string; logoText?: string };
+  countdownEnabled?: boolean;
+  ctaButtonText?: string;
+  announcementText?: string;
   createdAt: string; updatedAt: string;
 }
 
@@ -112,11 +115,34 @@ function PageEditor({ page, onSave, onBack }: { page: LandingPage; onSave: (p: L
       {activeTab === "hero" && (
         <div className="space-y-4">
           <div><label className="text-xs font-bold text-muted-foreground block mb-1">عنوان الصفحة (للإدارة فقط)</label><Input value={draft.title} onChange={(e) => setDraft(d => ({ ...d, title: e.target.value }))} className="border-2" /></div>
-          <div><label className="text-xs font-bold text-muted-foreground block mb-1">slug (للرابط)</label><Input value={draft.slug} onChange={(e) => setDraft(d => ({ ...d, slug: e.target.value }))} className="border-2 font-mono text-sm" /></div>
-          <div><label className="text-xs font-bold text-muted-foreground block mb-1">عنوان الهيرو الرئيسي</label><Input value={draft.heroTitle ?? ""} onChange={(e) => setDraft(d => ({ ...d, heroTitle: e.target.value }))} placeholder="انقفل عليك الباب؟ لا تدفع لأحد — افتحه بنفسك" className="border-2" /></div>
+          <div><label className="text-xs font-bold text-muted-foreground block mb-1">عنوان الهيرو الرئيسي</label><Input value={draft.heroTitle ?? ""} onChange={(e) => setDraft(d => ({ ...d, heroTitle: e.target.value }))} placeholder="انقفل عليك الباب؟ لا تدفع لأحد" className="border-2" /></div>
           <div><label className="text-xs font-bold text-muted-foreground block mb-1">وصف الهيرو</label><Input value={draft.heroSubtitle ?? ""} onChange={(e) => setDraft(d => ({ ...d, heroSubtitle: e.target.value }))} placeholder="أداة SS002 Pro الاحترافية..." className="border-2" /></div>
+
+          <div className="border-t border-border pt-4">
+            <p className="text-xs font-black text-muted-foreground mb-3 flex items-center gap-1.5"><Megaphone className="w-3.5 h-3.5 text-accent" /> شريط الإعلانات (يظهر أعلى الصفحة)</p>
+            <Input value={draft.announcementText ?? ""} onChange={(e) => setDraft(d => ({ ...d, announcementText: e.target.value }))} placeholder="🚀 شحن مجاني لجميع مناطق قطر | الدفع عند الاستلام" className="border-2" />
+            <p className="text-[11px] text-muted-foreground mt-1">اتركه فارغاً لاستخدام النص الافتراضي من الإعدادات</p>
+          </div>
+
+          <div className="border-t border-border pt-4 space-y-3">
+            <p className="text-xs font-black text-muted-foreground flex items-center gap-1.5"><MousePointerClick className="w-3.5 h-3.5 text-accent" /> زر الطلب (CTA)</p>
+            <Input value={draft.ctaButtonText ?? ""} onChange={(e) => setDraft(d => ({ ...d, ctaButtonText: e.target.value }))} placeholder="اطلب الآن — الدفع عند الاستلام" className="border-2" />
+          </div>
+
+          <div className="border-t border-border pt-4">
+            <div className="flex items-center gap-3 bg-muted rounded-xl p-4">
+              <button type="button" onClick={() => setDraft(d => ({ ...d, countdownEnabled: !(d.countdownEnabled ?? true) }))} className="shrink-0">
+                {(draft.countdownEnabled ?? true) ? <ToggleRight className="w-8 h-8 text-green-500" /> : <ToggleLeft className="w-8 h-8 text-muted-foreground" />}
+              </button>
+              <div>
+                <p className="font-bold text-primary text-sm flex items-center gap-1.5"><Clock className="w-3.5 h-3.5 text-accent" /> العد التنازلي</p>
+                <p className="text-xs text-muted-foreground">{(draft.countdownEnabled ?? true) ? "مفعّل — يظهر العد التنازلي في الصفحة" : "معطّل — العد التنازلي مخفي"}</p>
+              </div>
+            </div>
+          </div>
+
           <div className="flex items-center gap-3 bg-muted rounded-xl p-4">
-            <button onClick={() => setDraft(d => ({ ...d, active: !d.active }))}>
+            <button type="button" onClick={() => setDraft(d => ({ ...d, active: !d.active }))} className="shrink-0">
               {draft.active ? <ToggleRight className="w-8 h-8 text-green-500" /> : <ToggleLeft className="w-8 h-8 text-muted-foreground" />}
             </button>
             <div>

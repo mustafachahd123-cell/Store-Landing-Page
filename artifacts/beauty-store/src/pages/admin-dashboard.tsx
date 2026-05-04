@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
-import { BarChart3, Package, Layout, Image, LogOut, Key, ShoppingBag } from "lucide-react";
+import { BarChart3, Package, Layout, Image, LogOut, Key, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DashboardTab from "@/components/admin/DashboardTab";
 import OrdersTab from "@/components/admin/OrdersTab";
-import ProductsTab from "@/components/admin/ProductsTab";
+import SettingsTab from "@/components/admin/SettingsTab";
 import PagesTab from "@/components/admin/PagesTab";
 import MediaTab from "@/components/admin/MediaTab";
 
@@ -43,9 +43,9 @@ interface Page {
 const TABS = [
   { id: "dashboard", label: "الرئيسية", icon: <BarChart3 className="w-4 h-4" /> },
   { id: "orders", label: "الطلبات", icon: <Package className="w-4 h-4" /> },
-  { id: "products", label: "المنتجات", icon: <ShoppingBag className="w-4 h-4" /> },
-  { id: "pages", label: "الصفحات", icon: <Layout className="w-4 h-4" /> },
+  { id: "pages", label: "محتوى المتجر", icon: <Layout className="w-4 h-4" /> },
   { id: "media", label: "الوسائط", icon: <Image className="w-4 h-4" /> },
+  { id: "settings", label: "الإعدادات", icon: <Settings className="w-4 h-4" /> },
 ];
 
 export default function Admin() {
@@ -180,9 +180,9 @@ export default function Admin() {
                 onDelete={handleDeleteOrder}
               />
             )}
-            {activeTab === "products" && <ProductsTab />}
             {activeTab === "pages" && <PagesTab />}
             {activeTab === "media" && <MediaTab />}
+            {activeTab === "settings" && <SettingsTab />}
           </>
         )}
       </div>

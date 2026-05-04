@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Package, RefreshCw, Trash2, User, Phone, Calendar, ShoppingBag, ChevronDown, Clock, CheckCircle2, Truck, XCircle, Search } from "lucide-react";
+import { Package, RefreshCw, Trash2, User, Phone, Calendar, ShoppingBag, ChevronDown, Clock, CheckCircle2, Truck, XCircle, Search, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
@@ -88,7 +88,20 @@ export default function OrdersTab({ orders, loading, onRefresh, onUpdateStatus, 
                     <span className={`flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full border ${st.color}`}>{st.icon} {st.label}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground"><User className="w-3.5 h-3.5" /> {o.customerName}</div>
-                  <div className="flex items-center gap-2 text-sm"><Phone className="w-3.5 h-3.5 text-muted-foreground" /><a href={`tel:${o.customerPhone}`} className="text-accent font-bold hover:underline">{o.customerPhone}</a></div>
+                  <div className="flex items-center gap-2 text-sm flex-wrap">
+                    <Phone className="w-3.5 h-3.5 text-muted-foreground" />
+                    <a href={`tel:${o.customerPhone}`} className="text-accent font-bold hover:underline">{o.customerPhone}</a>
+                    {o.customerPhone && (
+                      <a
+                        href={`https://wa.me/${o.customerPhone.replace(/\D/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-[11px] font-bold text-white bg-green-500 hover:bg-green-600 px-2 py-0.5 rounded-full transition-colors"
+                      >
+                        <MessageCircle className="w-3 h-3" /> واتساب
+                      </a>
+                    )}
+                  </div>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground"><ShoppingBag className="w-3.5 h-3.5" />{o.bundle.name} — <span className="font-bold text-primary">{o.bundle.price} ريال</span></div>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground/70"><Calendar className="w-3 h-3" />{date.toLocaleDateString("ar-QA")} {date.toLocaleTimeString("ar-QA", { hour: "2-digit", minute: "2-digit" })}</div>
                 </div>

@@ -145,6 +145,7 @@ export interface Bundle {
   badge?: string;
   popular?: boolean;
   details?: string;
+  desc?: string;
 }
 
 export interface PageSection {
@@ -164,6 +165,9 @@ export interface LandingPage {
   bundles: Bundle[];
   sections: PageSection[];
   branding?: { primaryColor?: string; accentColor?: string; logoText?: string };
+  countdownEnabled?: boolean;
+  ctaButtonText?: string;
+  announcementText?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -234,6 +238,7 @@ export function deletePage(id: string): boolean {
 
 export interface Settings {
   storeName: string;
+  phone?: string;
   whatsapp?: string;
   announcement?: string;
   announcementEnabled: boolean;

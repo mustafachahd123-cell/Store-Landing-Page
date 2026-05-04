@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getPages, getPage, createPage, updatePage, deletePage } from "../lib/store";
+import { getPages, getPage, createPage, updatePage, deletePage, getProducts, getSettings } from "../lib/store";
 import { requireAuth } from "../lib/auth";
 
 const router = Router();
@@ -8,18 +8,24 @@ router.get("/active", (_req, res) => {
   const pages = getPages();
   const active = pages.find((p) => p.active);
   if (!active) { res.json(null); return; }
+
+  const settings = getSettings();
+  const products = getProducts();
+  const mainProduct = products.find((p) => p.id === "ss002pro") ?? products[0] ?? null;
+
   res.json({
-    primaryImageIndex: 0,
     bundles: active.bundles,
-    announcement: "🚀 الدفع عند الاستلام فقط | توصيل لجميع مناطق قطر",
-    brandName: active.branding?.logoText ?? "طوارئ برو",
+    announcement: active.announcementText ?? settings.announcement ?? "🚀 الدفع عند الاستلام فقط | توصيل لجميع مناطق قطر",
+    announcementEnabled: settings.announcementEnabled ?? true,
+    brandName: active.branding?.logoText ?? settings.storeName ?? "طوارئ برو",
     heroTitle: active.heroTitle,
     heroDescription: active.heroSubtitle,
-    uploadedImages: [],
-    hiddenStaticImages: [],
+    uploadedImages: mainProduct?.images ?? [],
     sections: active.sections ?? [],
-    countdownEnabled: true,
-    ctaButtonText: "اطلب الآن — الدفع عند الاستلام",
+    countdownEnabled: active.countdownEnabled ?? true,
+    ctaButtonText: active.ctaButtonText ?? "اطلب الآن — الدفع عند الاستلام",
+    phone: settings.phone ?? "+97412345678",
+    whatsapp: settings.whatsapp ?? "97412345678",
   });
 });
 
@@ -32,9 +38,10 @@ router.get("/:id", requireAuth, (req, res) => {
 });
 
 router.post("/", requireAuth, (req, res) => {
-  const { title, slug, active, bundles, sections, heroTitle, heroSubtitle, branding } = req.body as {
+  const { title, slug, active, bundles, sections, heroTitle, heroSubtitle, branding, countdownEnabled, ctaButtonText, announcementText } = req.body as {
     title?: string; slug?: string; active?: boolean; bundles?: unknown[]; sections?: unknown[];
     heroTitle?: string; heroSubtitle?: string; branding?: Record<string, string>;
+    countdownEnabled?: boolean; ctaButtonText?: string; announcementText?: string;
   };
   if (!title) { res.status(400).json({ error: "title is required" }); return; }
   res.status(201).json(createPage({
@@ -42,7 +49,7 @@ router.post("/", requireAuth, (req, res) => {
     active: active ?? false,
     bundles: (bundles as Parameters<typeof createPage>[0]["bundles"]) ?? [],
     sections: (sections as Parameters<typeof createPage>[0]["sections"]) ?? [],
-    heroTitle, heroSubtitle, branding,
+    heroTitle, heroSubtitle, branding, countdownEnabled, ctaButtonText, announcementText,
   }));
 });
 
